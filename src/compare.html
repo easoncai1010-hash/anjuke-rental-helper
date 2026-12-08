@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安居客横向看房对比表</title>
+  <link rel="stylesheet" href="compare.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="logo" />
+        <div>
+          <h1>安居客横向看房对比表</h1>
+          <p>对比租金、面积、每平米单价、降价动态、看房进度与个人打分，支持一键导出 Excel</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-amber" id="btn-check-favs">💰 立即检测降价/下架</button>
+        <button type="button" class="btn btn-green" id="btn-export-csv">📥 导出 Excel (CSV)</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-wx">📋 复制微信清单</button>
+      </div>
+    </header>
+
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-count">0</div>
+        <div class="kpi-label">当前对比套数</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-avg-price">-</div>
+        <div class="kpi-label">平均月租</div>
+      </div>
+      <div class="kpi-card kpi-card--teal">
+        <div class="kpi-val" id="kpi-avg-unit">-</div>
+        <div class="kpi-label">平均单价 (元/㎡)</div>
+      </div>
+      <div class="kpi-card kpi-card--green">
+        <div class="kpi-val" id="kpi-drops">0</div>
+        <div class="kpi-label">📉 发现降价</div>
+      </div>
+      <div class="kpi-card kpi-card--red">
+        <div class="kpi-val" id="kpi-offline">0</div>
+        <div class="kpi-label">已下架/出租</div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="scope-tabs" id="scope-tabs">
+        <button type="button" class="tab is-active" data-scope="favorite">★ 有兴趣</button>
+        <button type="button" class="tab" data-scope="all">全部记录</button>
+        <button type="button" class="tab" data-scope="viewed">普通已看</button>
+      </div>
+
+      <label class="inline-check">
+        <input type="checkbox" id="opt-hide-offline" />
+        <span>隐藏已下架</span>
+      </label>
+
+      <div class="toolbar-right">
+        <select id="sort-select" class="select-ctrl">
+          <option value="unitPriceAsc">按性价比排序（元/㎡↑）</option>
+          <option value="priceAsc">按月租从低到高</option>
+          <option value="areaDesc">按面积从大到小</option>
+          <option value="ratingDesc">按看房评分从高到低</option>
+          <option value="recent">按最近查看时间</option>
+        </select>
+        <input type="search" id="search-box" class="search-ctrl" placeholder="搜索小区、标题或备注..." />
+      </div>
+    </section>
+
+    <main class="table-card">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">房源标题 / 状态</th>
+            <th style="width: 12%;">小区 / 楼龄</th>
+            <th style="width: 10%;">户型 / 面积</th>
+            <th style="width: 11%;">月租 & 调价</th>
+            <th style="width: 9%;">单价 (元/㎡)</th>
+            <th style="width: 9%;">看房进度</th>
+            <th style="width: 9%;">评分</th>
+            <th style="width: 12%;">看房备注（可编辑）</th>
+            <th style="width: 4%;">操作</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-tbody"></tbody>
+      </table>
+      <div class="empty-box" id="empty-box" hidden>
+        还没有符合条件的房源记录。<br />
+        在安居客列表页或地图页点击「☆ 有兴趣」收藏心仪房源后，就会在这里自动汇总成横向对比表。
+      </div>
+    </main>
+  </div>
+
+  <script src="sz-catalog.js"></script>
+  <script src="storage.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

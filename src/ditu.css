@@ -1,0 +1,881 @@
+/* 安居客地图找房 (/ditu/) 专属增强样式 */
+
+/* ==================== 1. 地图小区气泡 (.ol-commu) 状态强化 ==================== */
+
+.ol-commu.ajk-dt-bubble {
+  overflow: visible !important;
+  transition: background-color 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+/* 全部看过（且无有兴趣、无更新）或手动排除：柔和灰色 */
+.ol-commu.ajk-dt-bubble--gray:not(.commu-cur) {
+  background: #94a3b8 !important;
+  background-color: #94a3b8 !important;
+  border-color: #94a3b8 !important;
+  color: #f8fafc !important;
+  opacity: 0.78 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16) !important;
+}
+
+.ol-commu.ajk-dt-bubble--gray:not(.commu-cur) .ol-commu-name,
+.ol-commu.ajk-dt-bubble--gray:not(.commu-cur) .ol-commu-count {
+  color: #f8fafc !important;
+}
+
+.ol-commu.ajk-dt-bubble--gray:not(.commu-cur) .i-arr-down {
+  border-top-color: #94a3b8 !important;
+  filter: grayscale(1) opacity(0.75) !important;
+}
+
+/* 有「★ 有兴趣」房源的小区：醒目金橙色高亮 + 外发光 */
+.ol-commu.ajk-dt-bubble--fav {
+  background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+  border: 1.5px solid #fef08a !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.36), 0 4px 14px rgba(234, 88, 12, 0.44) !important;
+  z-index: 80 !important;
+}
+
+.ol-commu.ajk-dt-bubble--fav .ol-commu-name,
+.ol-commu.ajk-dt-bubble--fav .ol-commu-count {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.ol-commu.ajk-dt-bubble--fav .i-arr-down {
+  border-top-color: #ea580c !important;
+  filter: sepia(1) saturate(6) hue-rotate(-18deg) !important;
+}
+
+/* 🎯 重点小区：醒目紫红VIP高亮 + 独立角标（优先级高于灰化） */
+.ol-commu.ajk-dt-bubble--priority:not(.ajk-dt-bubble--fav) {
+  background: linear-gradient(135deg, #7c3aed, #db2777) !important;
+  border: 1.5px solid #f5d0fe !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.34), 0 4px 14px rgba(219, 39, 119, 0.38) !important;
+  z-index: 88 !important;
+}
+
+.ol-commu.ajk-dt-bubble--priority:not(.ajk-dt-bubble--fav) .ol-commu-name,
+.ol-commu.ajk-dt-bubble--priority:not(.ajk-dt-bubble--fav) .ol-commu-count {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.ol-commu.ajk-dt-bubble--priority:not(.ajk-dt-bubble--fav) .i-arr-down {
+  border-top-color: #db2777 !important;
+  filter: hue-rotate(210deg) saturate(2) !important;
+}
+
+.ajk-dt-pin-tag--priority {
+  background: linear-gradient(135deg, #7c3aed, #db2777) !important;
+  color: #ffffff !important;
+}
+
+.ajk-dt-btn--priority {
+  border-color: #c4b5fd !important;
+  background: #f5f3ff !important;
+  color: #6d28d9 !important;
+}
+
+.ajk-dt-btn--priority:hover {
+  border-color: #7c3aed !important;
+  background: #ede9fe !important;
+}
+
+.ajk-dt-btn--priority.is-on {
+  background: linear-gradient(135deg, #7c3aed, #db2777) !important;
+  border-color: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+.ajk-dt-swatch--priority { background: #7c3aed !important; }
+
+/* 重点小区高优配置弹窗 */
+.ajk-dt-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483646 !important;
+  background: rgba(15, 23, 42, 0.45) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+}
+
+.ajk-dt-modal {
+  width: 390px !important;
+  max-width: calc(100vw - 24px) !important;
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28) !important;
+  padding: 16px 18px !important;
+  color: #1e293b !important;
+  box-sizing: border-box !important;
+}
+
+.ajk-dt-modal h4 {
+  margin: 0 0 4px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+.ajk-dt-modal-desc {
+  margin: 0 0 12px !important;
+  font-size: 12px !important;
+  color: #64748b !important;
+  line-height: 1.5 !important;
+}
+
+.ajk-dt-mfield {
+  margin-bottom: 10px !important;
+}
+
+.ajk-dt-mfield label {
+  display: block !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin-bottom: 5px !important;
+}
+
+.ajk-dt-room-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+.ajk-dt-room-chip {
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+}
+
+.ajk-dt-room-chip.is-checked {
+  background: #7c3aed !important;
+  border-color: #7c3aed !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.ajk-dt-pair {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.ajk-dt-minput,
+.ajk-dt-mselect {
+  width: 100% !important;
+  padding: 6px 8px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  color: #0f172a !important;
+  background: #ffffff !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+}
+
+.ajk-dt-modal-foot {
+  margin-top: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.ajk-dt-modal-foot-right {
+  display: flex !important;
+  gap: 8px !important;
+  margin-left: auto !important;
+}
+
+/* 有 NEW 更新的小区：恢复亮绿 + 脉动微光（若同时有兴趣则保留金橙外光+NEW角标） */
+.ol-commu.ajk-dt-bubble--new:not(.ajk-dt-bubble--fav):not(.commu-cur) {
+  background: #16a34a !important;
+  background-color: #16a34a !important;
+  border-color: #15803d !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35), 0 4px 12px rgba(22, 163, 74, 0.4) !important;
+  z-index: 85 !important;
+}
+
+.ol-commu.ajk-dt-bubble--new:not(.ajk-dt-bubble--fav):not(.commu-cur) .i-arr-down {
+  border-top-color: #16a34a !important;
+}
+
+/* 地图筛选隐藏 */
+.ol-commu.ajk-dt-bubble--hidden {
+  display: none !important;
+}
+
+/* 气泡顶部角标容器（NEW / ★有兴趣 / 已看进度 / 已看全） */
+.ajk-dt-pin-tags {
+  position: absolute !important;
+  top: -12px !important;
+  right: -6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  line-height: 1 !important;
+}
+
+.ajk-dt-pin-tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 2px 5px !important;
+  border-radius: 999px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22) !important;
+}
+
+.ajk-dt-pin-tag--new {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  letter-spacing: 0.3px !important;
+}
+
+.ajk-dt-pin-tag--fav {
+  background: #fef08a !important;
+  color: #92400e !important;
+}
+
+.ajk-dt-pin-tag--partial {
+  background: #334155 !important;
+  color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+
+.ajk-dt-pin-tag--done {
+  background: #64748b !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* ==================== 2. 左侧房源列表卡片 (.item-mod) 标记与高亮 ==================== */
+
+#j-house-list .item-mod.ajk-dt-card {
+  position: relative !important;
+  height: auto !important;
+  min-height: 112px !important;
+  overflow: visible !important;
+  flex-wrap: wrap !important;
+  padding-bottom: 10px !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.16s ease, opacity 0.16s ease !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card::after {
+  content: "" !important;
+  display: table !important;
+  clear: both !important;
+}
+
+/* 锁定价格与小区名在同一行左右对齐，防止绝对定位的价格盖到下方标记栏 */
+#j-house-list .item-mod.ajk-dt-card .item-info {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card .item-info > p:has(.price-d) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card .communame-d {
+  position: static !important;
+  float: none !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card .price-d {
+  position: static !important;
+  float: none !important;
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  line-height: 1.2 !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card--viewed {
+  background-color: #f8fafc !important;
+  box-shadow: inset 3px 0 0 #6366f1 !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card--viewed img,
+#j-house-list .item-mod.ajk-dt-card--viewed h4,
+#j-house-list .item-mod.ajk-dt-card--viewed .item-info-d {
+  opacity: 0.72 !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card--favorite {
+  background-color: #fffbeb !important;
+  box-shadow: inset 4px 0 0 #f59e0b !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card--rejected {
+  background-color: #fafafa !important;
+  box-shadow: inset 3px 0 0 #ef4444 !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card--rejected img,
+#j-house-list .item-mod.ajk-dt-card--rejected .item-info > h4,
+#j-house-list .item-mod.ajk-dt-card--rejected .item-info > p {
+  opacity: 0.45 !important;
+}
+
+#j-house-list .item-mod.ajk-dt-card--hidden {
+  display: none !important;
+}
+
+/* 卡片底部独立标记栏（整行铺开，兼容 float 与 flex，彻底不与图片或价格重叠） */
+.ajk-dt-card-bar {
+  clear: both !important;
+  flex: 0 0 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin-top: 8px !important;
+  padding-top: 7px !important;
+  border-top: 1px dashed #e2e8f0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  line-height: 1.2 !important;
+  box-sizing: border-box !important;
+}
+
+.ajk-dt-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  padding: 3px 8px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  border: 1px solid transparent !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: all 0.14s ease !important;
+  white-space: nowrap !important;
+}
+
+.ajk-dt-badge--unviewed {
+  background: #f8fafc !important;
+  color: #64748b !important;
+  border-color: #cbd5e1 !important;
+  font-weight: 500 !important;
+}
+
+.ajk-dt-badge--unviewed:hover {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+  border-color: #818cf8 !important;
+}
+
+.ajk-dt-badge--viewed {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border-color: #4338ca !important;
+}
+
+.ajk-dt-badge--favorite {
+  background: #d97706 !important;
+  color: #ffffff !important;
+  border-color: #b45309 !important;
+}
+
+.ajk-dt-badge--rejected {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #b91c1c !important;
+}
+
+/* 1键收藏「有兴趣」小按钮 */
+.ajk-dt-star-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 3px 7px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border: 1px solid #fcd34d !important;
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  cursor: pointer !important;
+  transition: all 0.14s ease !important;
+}
+
+.ajk-dt-star-btn:hover {
+  background: #fef3c7 !important;
+}
+
+.ajk-dt-star-btn.ajk-dt-star-btn--cancel {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #64748b !important;
+  font-weight: 500 !important;
+}
+
+.ajk-dt-star-btn.ajk-dt-star-btn--cancel:hover {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+.ajk-dt-new-badge {
+  display: inline-flex;
+  align-items: center !important;
+  padding: 2px 6px !important;
+  border-radius: 999px !important;
+  background: #10b981 !important;
+  color: #ffffff !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+.ajk-dt-area-tag {
+  display: inline-flex;
+  align-items: center !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  background: #ecfeff !important;
+  border: 1px solid #a5f3fc !important;
+  color: #0e7490 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+.ajk-dt-dup-tag {
+  display: inline-flex;
+  align-items: center !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  background: #fff7ed !important;
+  border: 1px solid #fdba74 !important;
+  color: #c2410c !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  cursor: help !important;
+}
+
+.ajk-dt-dup-tag--sub {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #64748b !important;
+}
+
+.ajk-dt-drop-tag {
+  display: inline-flex;
+  align-items: center !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  background: #dcfce7 !important;
+  border: 1px solid #86efac !important;
+  color: #15803d !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+.ajk-dt-card-bar [hidden] {
+  display: none !important;
+}
+
+.ajk-dt-mini-input {
+  width: 50px !important;
+  padding: 3px 5px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  font-size: 11px !important;
+  outline: none !important;
+}
+
+.ajk-dt-mini-input:focus {
+  border-color: #4f46e5 !important;
+}
+
+.ajk-dt-note-chip {
+  display: inline-flex;
+  align-items: center !important;
+  gap: 3px !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #334155 !important;
+  font-size: 11px !important;
+  max-width: 100% !important;
+  cursor: pointer !important;
+}
+
+.ajk-dt-note-chip:hover {
+  background: #e2e8f0 !important;
+}
+
+.ajk-dt-note-text {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  max-width: 220px !important;
+}
+
+/* ==================== 3. 左侧小区抽屉快捷助手条 ==================== */
+
+.ajk-dt-commu-bar {
+  padding: 8px 14px !important;
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-size: 12px !important;
+  color: #334155 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  box-sizing: border-box !important;
+}
+
+.ajk-dt-commu-stats {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: 12px !important;
+}
+
+.ajk-dt-commu-stats strong {
+  color: #4f46e5 !important;
+}
+
+.ajk-dt-commu-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+}
+
+.ajk-dt-btn {
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  color: #475569 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.14s ease !important;
+}
+
+.ajk-dt-btn:hover {
+  border-color: #6366f1 !important;
+  color: #4338ca !important;
+}
+
+.ajk-dt-btn.is-on {
+  background: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+.ajk-dt-btn--danger.is-on {
+  background: #64748b !important;
+  border-color: #475569 !important;
+  color: #ffffff !important;
+}
+
+.ajk-dt-commu-note-row {
+  display: flex !important;
+  gap: 5px !important;
+}
+
+.ajk-dt-commu-note-input {
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding: 4px 7px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 5px !important;
+  font-size: 11px !important;
+  color: #1e293b !important;
+  background: #ffffff !important;
+  outline: none !important;
+}
+
+.ajk-dt-commu-note-input:focus {
+  border-color: #4f46e5 !important;
+}
+
+/* ==================== 4. 地图右下角悬浮控制面板与图例 ==================== */
+
+.ajk-dt-map-panel {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 24px !important;
+  z-index: 2147483630 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.16) !important;
+  padding: 10px 13px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-size: 12px !important;
+  color: #1e293b !important;
+  min-width: 264px !important;
+  max-width: 330px !important;
+  box-sizing: border-box !important;
+}
+
+.ajk-dt-map-panel--collapsed {
+  min-width: auto !important;
+  padding: 8px 12px !important;
+  cursor: pointer !important;
+}
+
+.ajk-dt-panel-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+.ajk-dt-panel-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+.ajk-dt-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #4f46e5 !important;
+  display: inline-block !important;
+}
+
+.ajk-dt-collapse-btn {
+  border: none !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border-radius: 4px !important;
+  width: 22px !important;
+  height: 22px !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ajk-dt-panel-stats {
+  margin-top: 6px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  font-size: 11px !important;
+  color: #475569 !important;
+}
+
+.ajk-dt-panel-filters {
+  margin-top: 8px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+}
+
+.ajk-dt-panel-row {
+  margin-top: 7px !important;
+  padding-top: 7px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 11px !important;
+  color: #475569 !important;
+}
+
+.ajk-dt-panel-row label {
+  flex-shrink: 0 !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+}
+
+.ajk-dt-select {
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding: 3px 6px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  font-size: 11px !important;
+  outline: none !important;
+  cursor: pointer !important;
+}
+
+.ajk-dt-select:focus {
+  border-color: #4f46e5 !important;
+}
+
+.ajk-dt-dist-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
+  background: #ecfeff !important;
+  border: 1px solid #a5f3fc !important;
+  color: #0e7490 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.ajk-dt-legend {
+  margin-top: 8px !important;
+  padding-top: 7px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  font-size: 11px !important;
+  color: #64748b !important;
+}
+
+.ajk-dt-legend-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.ajk-dt-swatch {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+}
+
+.ajk-dt-swatch--green { background: #16a34a !important; }
+.ajk-dt-swatch--gold { background: #f59e0b !important; }
+.ajk-dt-swatch--red { background: #ef4444 !important; }
+.ajk-dt-swatch--gray { background: #94a3b8 !important; }
+
+/* ==================== 5. 快捷状态 & 备注浮窗 ==================== */
+
+.ajk-dt-popover {
+  position: fixed !important;
+  z-index: 2147483645 !important;
+  width: 280px !important;
+  padding: 12px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  color: #1e293b !important;
+  box-sizing: border-box !important;
+}
+
+.ajk-dt-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ajk-dt-popover-close {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ajk-dt-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ajk-dt-status-btn {
+  padding: 6px 4px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.ajk-dt-status-btn.is-active[data-status="viewed"] {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+.ajk-dt-status-btn.is-active[data-status="favorite"] {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.ajk-dt-status-btn.is-active[data-status="rejected"] {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.ajk-dt-note-row {
+  display: flex;
+  gap: 6px;
+}
+
+.ajk-dt-note-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px;
+  outline: none;
+}
+
+.ajk-dt-note-input:focus {
+  border-color: #4f46e5;
+}
+
+.ajk-dt-note-save {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}

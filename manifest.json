@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "安居客看房标记助手",
+  "version": "1.4.0",
+  "description": "在安居客租房列表页与地图找房页自动标记已看房源、高亮有兴趣与重点小区、NEW上新提醒与全部已看置灰，支持重点小区高优推送、中介一房多发识别、降价下架追踪及横向看房对比表导出Excel。",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.zu.anjuke.com/*",
+    "http://*.zu.anjuke.com/*",
+    "https://zu.anjuke.com/*",
+    "http://zu.anjuke.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "安居客看房标记助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.zu.anjuke.com/*",
+        "http://*.zu.anjuke.com/*",
+        "https://zu.anjuke.com/*",
+        "http://zu.anjuke.com/*"
+      ],
+      "exclude_matches": [
+        "https://*.zu.anjuke.com/ditu*",
+        "http://*.zu.anjuke.com/ditu*",
+        "https://zu.anjuke.com/ditu*",
+        "http://zu.anjuke.com/ditu*"
+      ],
+      "js": [
+        "src/sz-catalog.js",
+        "src/storage.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.zu.anjuke.com/ditu*",
+        "http://*.zu.anjuke.com/ditu*",
+        "https://zu.anjuke.com/ditu*",
+        "http://zu.anjuke.com/ditu*"
+      ],
+      "js": [
+        "src/ditu-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.zu.anjuke.com/ditu*",
+        "http://*.zu.anjuke.com/ditu*",
+        "https://zu.anjuke.com/ditu*",
+        "http://zu.anjuke.com/ditu*"
+      ],
+      "js": [
+        "src/sz-catalog.js",
+        "src/storage.js",
+        "src/ditu.js"
+      ],
+      "css": [
+        "src/ditu.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

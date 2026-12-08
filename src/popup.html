@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安居客看房标记助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="logo" class="brand-icon" />
+        <div>
+          <h1>安居客看房标记助手</h1>
+          <p class="subtitle">已看自动打标 · 多商圈/地铁新房定时盯盘</p>
+        </div>
+      </div>
+      <nav class="main-nav" id="main-nav">
+        <button type="button" class="nav-btn is-active" data-view="houses">看房记录</button>
+        <button type="button" class="nav-btn" data-view="watches">🔔 新房盯盘</button>
+        <button type="button" class="nav-btn" data-view="alerts">
+          新房提醒 <span class="unread-badge" id="nav-unread" hidden>0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- 视图 1：看房记录 -->
+    <div class="view is-active" id="view-houses">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">累计标记</div>
+        </div>
+        <div class="stat-card stat-card--viewed">
+          <div class="stat-num" id="stat-viewed">0</div>
+          <div class="stat-label">✓ 已看过</div>
+        </div>
+        <div class="stat-card stat-card--favorite">
+          <div class="stat-num" id="stat-favorite">0</div>
+          <div class="stat-label">★ 有兴趣</div>
+        </div>
+        <div class="stat-card stat-card--rejected">
+          <div class="stat-num" id="stat-rejected">0</div>
+          <div class="stat-label">✕ 已排除</div>
+        </div>
+      </section>
+
+      <section class="settings-bar">
+        <label class="switch-chip">
+          <input type="checkbox" id="opt-hideViewed" />
+          <span>隐藏已看</span>
+        </label>
+        <label class="switch-chip">
+          <input type="checkbox" id="opt-hideRejected" />
+          <span>隐藏排除</span>
+        </label>
+        <label class="switch-chip">
+          <input type="checkbox" id="opt-collapseDup" />
+          <span>折叠重复</span>
+        </label>
+        <label class="switch-chip">
+          <input type="checkbox" id="opt-dimViewed" />
+          <span>变灰</span>
+        </label>
+      </section>
+
+      <section class="controls">
+        <div class="inline-row">
+          <button type="button" class="btn-primary" id="btn-open-compare" style="flex:1;">📊 横向对比表 / 导出Excel</button>
+          <button type="button" class="btn-secondary" id="btn-check-favs" title="检查所有★有兴趣房源是否降价或已下架">💰 查降价/下架</button>
+        </div>
+        <div class="tabs" id="filter-tabs">
+          <button type="button" class="tab is-active" data-filter="all">全部</button>
+          <button type="button" class="tab" data-filter="viewed">已看过</button>
+          <button type="button" class="tab" data-filter="favorite">有兴趣</button>
+          <button type="button" class="tab" data-filter="rejected">已排除</button>
+        </div>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="搜索标题、小区或备注..."
+        />
+      </section>
+
+      <main class="list-wrap" id="house-list"></main>
+
+      <footer class="footer">
+        <div class="footer-left">
+          <button type="button" class="btn-secondary" id="btn-copy-fav" title="一键复制所有★有兴趣房源清单，方便发微信或约看房">📋 复制有兴趣</button>
+          <button type="button" class="btn-secondary" id="btn-export">导出</button>
+          <button type="button" class="btn-secondary" id="btn-import">导入</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden />
+        </div>
+        <button type="button" class="btn-danger" id="btn-clear">清空</button>
+      </footer>
+    </div>
+
+    <!-- 视图 2：新房盯盘 -->
+    <div class="view" id="view-watches">
+      <section class="watch-top-bar">
+        <div class="footer-left">
+          <button type="button" class="btn-priority" id="btn-new-priority">+ 🎯重点小区</button>
+          <button type="button" class="btn-primary" id="btn-new-watch">+ 区域/地铁</button>
+          <button type="button" class="btn-secondary" id="btn-check-all">检查全部</button>
+        </div>
+        <label class="notif-toggle" title="发现新房时弹出系统桌面通知">
+          <input type="checkbox" id="opt-enableNotifications" />
+          <span>提醒</span>
+        </label>
+      </section>
+
+      <!-- 重点小区高优配置表单 -->
+      <section class="watch-form" id="priority-form" hidden>
+        <div class="watch-form-head">
+          <strong id="priority-form-title">🎯 添加重点小区（高优推送）</strong>
+        </div>
+        <div class="field">
+          <label>重点小区名称（精确匹配小区名，如：华日花园、粤海城）</label>
+          <input type="text" id="pf-name" class="form-input" placeholder="输入小区全称（也可在地图点开小区一键设为重点）" />
+        </div>
+        <div class="field">
+          <label>关注房型（可多选，如同时选三室 + 四室）</label>
+          <div class="pill-group" id="pf-room-group"></div>
+        </div>
+        <div class="field">
+          <label>租房类型</label>
+          <div class="pill-group" id="pf-rent-group"></div>
+        </div>
+        <div class="field">
+          <label>租金区间（元/月，留空不限）</label>
+          <div class="price-pair">
+            <input type="number" min="0" id="pf-min-price" class="form-input" placeholder="最低如 0" />
+            <span>—</span>
+            <input type="number" min="0" id="pf-max-price" class="form-input" placeholder="最高如 6500" />
+            <span class="unit-label">元</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>面积区间（㎡，留空不限）</label>
+          <div class="price-pair">
+            <input type="number" min="0" id="pf-min-area" class="form-input" placeholder="最小如 70" />
+            <span>—</span>
+            <input type="number" min="0" id="pf-max-area" class="form-input" placeholder="最大留空不限" />
+            <span class="unit-label">㎡</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>高优先级检查频率</label>
+          <select id="pf-interval" class="form-input">
+            <option value="5" selected>每 5 分钟优先检查（推荐）</option>
+            <option value="10">每 10 分钟检查一次</option>
+            <option value="15">每 15 分钟检查一次</option>
+            <option value="30">每 30 分钟检查一次</option>
+          </select>
+        </div>
+        <div class="watch-form-actions">
+          <button type="button" class="btn-secondary" id="btn-cancel-priority">取消</button>
+          <button type="button" class="btn-priority" id="btn-save-priority">保存并开启高优推送</button>
+        </div>
+      </section>
+
+      <section class="watch-form" id="watch-form" hidden>
+        <div class="watch-form-head">
+          <strong id="watch-form-title">新建多区域 / 地铁盯盘</strong>
+          <button type="button" class="btn-link" id="btn-grab-tab">📌 导入当前安居客页面</button>
+        </div>
+
+        <div class="mode-switch">
+          <button type="button" class="mode-btn is-active" data-mode="district">📍 区域 / 商圈</button>
+          <button type="button" class="mode-btn" data-mode="subway">🚇 地铁 / 站点</button>
+          <button type="button" class="mode-btn" data-mode="url">🔗 粘贴链接</button>
+        </div>
+
+        <!-- 模式 1：区域 -> 二级商圈多选 -->
+        <div id="panel-district">
+          <div class="field">
+            <div class="inline-row">
+              <select id="wf-district" class="form-input"></select>
+              <button type="button" class="btn-secondary btn-xs" id="btn-refresh-sub" title="重新从安居客拉取该区最新商圈列表">↻ 刷新商圈</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="sub-header">
+              <label>点击勾选要监控的二级商圈（可切换多个区累加多选）</label>
+              <input type="search" id="wf-sub-filter" class="sub-filter-input" placeholder="筛选商圈..." />
+            </div>
+            <div class="picker-box" id="subarea-picker"></div>
+          </div>
+        </div>
+
+        <!-- 模式 2：地铁线 -> 地铁站多选 -->
+        <div id="panel-subway" hidden>
+          <div class="field">
+            <div class="inline-row">
+              <select id="wf-subway-line" class="form-input">
+                <option value="">正在加载深圳地铁线路...</option>
+              </select>
+              <button type="button" class="btn-secondary btn-xs" id="btn-refresh-subway">↻ 刷新</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>点击勾选整条地铁线或具体地铁站（可跨线多选）</label>
+            <div class="picker-box" id="station-picker"></div>
+          </div>
+        </div>
+
+        <!-- 模式 3：手动粘贴任意安居客区域/地铁页链接 -->
+        <div id="panel-url" hidden>
+          <div class="field">
+            <label>安居客区域或地铁列表页链接</label>
+            <div class="inline-row">
+              <input
+                type="url"
+                id="wf-url"
+                class="form-input"
+                placeholder="https://sz.zu.anjuke.com/fangyuan/... 或 /ditie/..."
+              />
+              <button type="button" class="btn-secondary btn-xs" id="btn-add-url">+ 加入</button>
+            </div>
+            <div class="field-hint">也可在安居客选好任意地点后点右上角「导入当前安居客页面」</div>
+          </div>
+        </div>
+
+        <!-- 已选监控地点篮子（支持跨区/跨地铁多选） -->
+        <div class="field">
+          <div class="sub-header">
+            <label>已选监控地点（<span id="selected-count">0</span> 处）</label>
+            <button type="button" class="btn-link" id="btn-clear-selected">清空已选</button>
+          </div>
+          <div class="selected-basket" id="selected-basket"></div>
+        </div>
+
+        <div class="field">
+          <label>监控组名称（可留空自动生成）</label>
+          <input type="text" id="wf-name" class="form-input" placeholder="如：福田园岭 + 罗湖泥岗三室" />
+        </div>
+
+        <div class="field">
+          <label>租金（快捷档位或自定义区间）</label>
+          <div class="pill-group" id="wf-rent-presets"></div>
+          <div class="price-pair" style="margin-top:6px;">
+            <input type="number" min="0" id="wf-min-price" class="form-input" placeholder="自定义最低（如 0）" />
+            <span>—</span>
+            <input type="number" min="0" id="wf-max-price" class="form-input" placeholder="自定义最高（如 6500）" />
+            <span class="unit-label">元</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>房型</label>
+          <div class="pill-group" id="wf-room-group"></div>
+        </div>
+
+        <div class="field">
+          <label>面积（㎡，快捷档位或自定义区间）</label>
+          <div class="pill-group" id="wf-area-presets"></div>
+          <div class="price-pair" style="margin-top:6px;">
+            <input type="number" min="0" id="wf-min-area" class="form-input" placeholder="最小面积（如 70）" />
+            <span>—</span>
+            <input type="number" min="0" id="wf-max-area" class="form-input" placeholder="最大面积（留空不限）" />
+            <span class="unit-label">㎡</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>类型</label>
+          <div class="pill-group" id="wf-rent-group"></div>
+        </div>
+
+        <details class="more-details">
+          <summary>更多筛选（房屋类型 / 朝向 / 近地铁 / 电梯房）</summary>
+          <div class="row-2" style="margin-top:6px;">
+            <div class="field">
+              <label>房屋类型</label>
+              <select id="wf-house-type" class="form-input"></select>
+            </div>
+            <div class="field">
+              <label>朝向</label>
+              <select id="wf-orientation" class="form-input"></select>
+            </div>
+          </div>
+          <div class="check-row">
+            <label class="inline-check"><input type="checkbox" id="wf-near-subway" /><span>近地铁（区域监控生效）</span></label>
+            <label class="inline-check"><input type="checkbox" id="wf-elevator" /><span>电梯房</span></label>
+          </div>
+        </details>
+
+        <div class="field" style="margin-top:8px;">
+          <label>检查频率</label>
+          <select id="wf-interval" class="form-input">
+            <option value="5">每 5 分钟检查一次</option>
+            <option value="10">每 10 分钟检查一次</option>
+            <option value="15" selected>每 15 分钟检查一次（推荐）</option>
+            <option value="30">每 30 分钟检查一次</option>
+            <option value="60">每 60 分钟检查一次</option>
+          </select>
+        </div>
+
+        <div class="watch-form-actions">
+          <button type="button" class="btn-secondary" id="btn-cancel-watch">取消</button>
+          <button type="button" class="btn-primary" id="btn-save-watch">保存并开始盯盘</button>
+        </div>
+      </section>
+
+      <main class="list-wrap" id="watch-list"></main>
+    </div>
+
+    <!-- 视图 3：新房提醒收件箱 -->
+    <div class="view" id="view-alerts">
+      <section class="watch-top-bar">
+        <span class="alerts-summary" id="alerts-summary">共 0 条新房提醒</span>
+        <div class="footer-left">
+          <button type="button" class="btn-secondary" id="btn-read-all">全部已读</button>
+          <button type="button" class="btn-danger" id="btn-clear-alerts">清空</button>
+        </div>
+      </section>
+
+      <main class="list-wrap" id="alert-list"></main>
+    </div>
+  </div>
+
+  <script src="sz-catalog.js"></script>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
