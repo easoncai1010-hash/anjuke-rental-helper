@@ -1,7 +1,8 @@
 # 🏠 安居客看房标记助手（Anjuke Rental Helper）
 
 [![Manifest V3](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-4f46e5?style=flat-square)](https://developer.chrome.com/docs/extensions/mv3/intro/)
-[![Zero Backend](https://img.shields.io/badge/Privacy-100%25%20%E7%BA%AF%E6%9C%AC%E5%9C%B0%E5%AD%98%E5%82%A8-10b981?style=flat-square)](#-隐私与合规说明)
+[![Release v1.4.0](https://img.shields.io/badge/Download-v1.4.0%20ZIP-0ea5e9?style=flat-square)](https://github.com/easoncai1010-hash/anjuke-rental-helper/releases/latest)
+[![Zero Backend](https://img.shields.io/badge/Privacy-100%25%20%E7%BA%AF%E6%9C%AC%E5%9C%B0%E5%AD%98%E5%82%A8-10b981?style=flat-square)](./PRIVACY.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](./LICENSE)
 
 一款专为 **安居客租房频道（`*.zu.anjuke.com`）** 打造的 Chrome / Edge 浏览器扩展（内置完整深圳 12 区 162 商圈与 20 条地铁线 378 站点数据，同时兼容北京、上海、广州等全国所有城市）。
@@ -75,8 +76,9 @@
 
 ## 🚀 安装与使用（Chrome / Edge 通用）
 
-1. **下载本项目代码**
-   - 点击页面右上角绿色按钮 **`Code` → `Download ZIP`** 并解压到本地文件夹（例如 `anjuke-rental-helper`），或者使用 Git 克隆：
+1. **下载安装包（推荐方式：无需 Git）**
+   - 直接前往 **[Releases 最新版本页面](https://github.com/easoncai1010-hash/anjuke-rental-helper/releases/latest)** 下载 **`anjuke-rental-helper-v1.4.0.zip`** 并解压到本地文件夹。
+   - 或者使用 Git 克隆：
      ```bash
      git clone https://github.com/easoncai1010-hash/anjuke-rental-helper.git
      ```
